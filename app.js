@@ -207,12 +207,19 @@ app.addEventListener('input', (event) => {
   if (!field) return;
   const form = state.screen === 2 ? state.incomeForm : state.expenseForm;
 
-  if (field === 'amount') form.amount = limitDigits(event.target.value, 6);
-  else if (field === 'day') form.day = limitDigits(event.target.value, 2);
-  else if (field === 'date') form.date = event.target.value.replace(/[^\d.]/g, '').slice(0, 10);
-  else if (field === 'name') form.name = event.target.value.slice(0, 30);
-
-  render();
+  if (field === 'amount') {
+    form.amount = limitDigits(event.target.value, 6);
+    event.target.value = form.amount;
+  } else if (field === 'day') {
+    form.day = limitDigits(event.target.value, 2);
+    event.target.value = form.day;
+  } else if (field === 'date') {
+    form.date = event.target.value.replace(/[^\d.]/g, '').slice(0, 10);
+    event.target.value = form.date;
+  } else if (field === 'name') {
+    form.name = event.target.value.slice(0, 30);
+    event.target.value = form.name;
+  }
 });
 
 render();
